@@ -30,7 +30,7 @@ export const NavLinkItem = ({ link, index, className, onClick }: Props) => {
          <Link
             key={link.href}
             href={link.href}
-            className={cn("relative block", {
+            className={cn("relative block select-none", {
                "text-subtitle": !isActive,
                "text-primary": isActive,
             })}

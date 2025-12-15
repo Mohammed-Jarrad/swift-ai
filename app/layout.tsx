@@ -1,11 +1,11 @@
+import Footer from "@/components/footer";
+import { Header } from "@/components/header";
+import ActiveSectionProvider from "@/context/ActiveSectionProvider";
 import { cn } from "@/lib/utils";
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import { PropsWithChildren } from "react";
 import "./globals.css";
-import { Header } from "@/components/header";
-import ActiveSectionProvider from "@/context/ActiveSectionProvider";
-import Footer from "@/components/footer";
 
 const poppins = Poppins({
    variable: "--font-poppins",
@@ -16,11 +16,6 @@ const poppins = Poppins({
 export const metadata: Metadata = {
    title: "Swift AI Coin",
    description: "Swift AI Coin - The Future of Money",
-};
-
-export const viewport: Viewport = {
-   colorScheme: "dark",
-   themeColor: "var(--color-primary)",
 };
 
 export default function RootLayout({ children }: Readonly<PropsWithChildren>) {

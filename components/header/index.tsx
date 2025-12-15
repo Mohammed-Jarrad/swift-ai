@@ -38,9 +38,9 @@ export const Header = () => {
    return (
       <>
          <header className="fixed z-50 h-(--header-height) top-0 left-0 w-full">
-            <div className="absolute inset-0 bg-background/90 backdrop-blur-2xl pointer-events-none"></div>
+            <div className="absolute inset-0 bg-background/60 backdrop-blur-2xl pointer-events-none"></div>
 
-            <Container className="relative z-10 h-full between">
+            <Container className="relative z-50 h-full between">
                <div className="h-full row gap-4 lg:gap-32">
                   <Link href="/" onClick={closeMenu}>
                      <FullLogoIcon className="h-[50px] lg:h-[73px]" />
@@ -90,7 +90,7 @@ export const Header = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
-                  className="fixed inset-0 z-[70] flex flex-col bg-background"
+                  className="fixed w-full h-dvh top-0 left-0 z-50 flex flex-col bg-background/60 backdrop-blur-2xl"
                   onClick={closeMenu}
                >
                   {/* Close Button */}

@@ -39,7 +39,7 @@ function StepsLadder() {
                exit={{ opacity: 0, y: 10, filter: "blur(10px)" }}
                transition={{ duration: 0.25 }}
                layoutId="hovered-step-description"
-               className="z-50 min-h-40 w-full p-6 rounded-2xl"
+               className="z-40 min-h-40 w-full p-6 rounded-2xl"
             >
                <p className="text-xl font-medium text-center text-muted">
                   {hoveredStep.discription}
