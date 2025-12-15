@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+:root {
+  --header-height: 70px;
+  --color-primary: #42a5f5;
+  --color-primary-50: #cae6fc;
+  --color-primary-100: #bbdffb;
+  --color-primary-200: #9dd0fa;
+  --color-primary-300: #7ec2f8;
+  --color-primary-400: #60b3f7;
+  --color-primary-500: #42a5f5;
+  --color-primary-600: #378bce;
+  --color-primary-700: #2d70a7;
+  --color-primary-800: #22567f;
+  --color-primary-900: #183b58;
+
+  --color-secondary: #151f28;
+  --color-secondary-50: #bdc0c3;
+  --color-secondary-100: #abaeb2;
+  --color-secondary-200: #858b8f;
+  --color-secondary-300: #60676d;
+  --color-secondary-400: #3a434a;
+  --color-secondary-500: #151f28;
+  --color-secondary-600: #121a22;
+  --color-secondary-700: #0e151b;
+  --color-secondary-800: #0b1015;
+  --color-secondary-900: #080b0e;
+
+  --color-background: var(--color-secondary);
+  --color-foreground: #ffffff;
+  --color-destructive: #ba4545;
+  --color-subtitle: #c5c5c5;
+  --color-muted: #8c8c8c;
+  --color-border: #ececec1f;
+}
+
+@theme {
+  --spacing-page-height: calc(100dvh - var(--header-height));
+
+  --font-poppins: var(--font-poppins);
+
+  --color-primary: var(--color-primary);
+  --color-primary-50: var(--color-primary-50);
+  --color-primary-100: var(--color-primary-100);
+  --color-primary-200: var(--color-primary-200);
+  --color-primary-300: var(--color-primary-300);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-500: var(--color-primary-500);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-700: var(--color-primary-700);
+  --color-primary-800: var(--color-primary-800);
+  --color-primary-900: var(--color-primary-900);
+
+  --color-secondary: var(--color-secondary);
+  --color-secondary-50: var(--color-secondary-50);
+  --color-secondary-100: var(--color-secondary-100);
+  --color-secondary-200: var(--color-secondary-200);
+  --color-secondary-300: var(--color-secondary-300);
+  --color-secondary-400: var(--color-secondary-400);
+  --color-secondary-500: var(--color-secondary-500);
+  --color-secondary-600: var(--color-secondary-600);
+  --color-secondary-700: var(--color-secondary-700);
+  --color-secondary-800: var(--color-secondary-800);
+  --color-secondary-900: var(--color-secondary-900);
+
+  --color-destructive: var(--color-destructive);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-subtitle: var(--color-subtitle);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 100px;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    @apply min-h-dvh flex flex-col font-poppins text-foreground bg-background;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: bold;
+  }
+}
+
+@utility container {
+  @apply mx-auto px-4 md:px-6 lg:px-8;
+}
+
+@utility center {
+  @apply flex items-center justify-center gap-2;
+}
+
+@utility center-col {
+  @apply flex flex-col items-center justify-center gap-2;
+}
+
+@utility row {
+  @apply flex flex-row items-center gap-2;
+}
+
+@utility between {
+  @apply flex items-center justify-between gap-2;
+}
+
+@utility stack {
+  @apply flex flex-col gap-2;
+}
+@utility bordered {
+  @apply border border-red-500;
+}
+
+@utility glow {
+  filter: drop-shadow(0 0 22px var(--color-foreground));
+}
+
+@layer components {
+  .prose-styles {
+    @apply text-foreground;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      @apply font-bold bg-clip-text text-transparent bg-gradient-to-b from-primary to-primary-900;
+    }
+
+    h1 {
+      @apply text-4xl mb-6 mt-8;
+    }
+    h2 {
+      @apply text-3xl mb-5 mt-7;
+    }
+    h3 {
+      @apply text-2xl mb-4 mt-6;
+    }
+    p {
+      @apply mb-4 leading-relaxed text-base text-subtitle;
+    }
+    a {
+      @apply text-primary hover:underline;
+    }
+    ul,
+    ol {
+      @apply mb-4 pl-8 text-base text-subtitle;
+    }
+    ul {
+      @apply list-disc;
+    }
+    ol {
+      @apply list-decimal;
+    }
+    li {
+      @apply mb-2;
+    }
+    code {
+      @apply bg-primary/10 border border-primary/50 text-primary text-xs rounded px-1.5 py-1;
+    }
+    pre {
+      @apply bg-secondary-400 py-0.5 px-2 text-sm rounded-md overflow-x-auto;
+      &:has(code) {
+        @apply p-3;
+      }
+      code {
+        @apply bg-transparent border-none text-foreground p-0;
+      }
+    }
+
+    table {
+      @apply backdrop-blur-sm mb-1 w-full table table-auto border border-border border-separate border-spacing-2 rounded-2xl overflow-hidden;
+      thead {
+        @apply rounded-2xl bg-muted/15;
+      }
+      tr:not(:last-child) td {
+        @apply border-b border-border;
+      }
+      th {
+        @apply text-foreground bg-muted/10 rounded-xl !font-normal;
+      }
+      td {
+        @apply text-subtitle border rounded-xl;
+      }
+      th,
+      td {
+        @apply px-3 py-1.5 text-left whitespace-nowrap;
+        &:not(:last-child) {
+          @apply border-r border-border;
+        }
+      }
+    }
+
+    blockquote {
+      @apply border-l-4 border-primary bg-subtitle/5 backdrop-blur-md p-2.5 italic text-subtitle my-6;
+      p {
+        @apply !mb-0;
+      }
+    }
+  }
+}
+
+/* Custom scrollbar with primary theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary-800);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-primary-600);
+}
+
+::selection {
+  background-color: var(--color-primary-700);
+  color: var(--color-foreground);
+}
+
+.test {
+   @apply border border-red-500;
+}
